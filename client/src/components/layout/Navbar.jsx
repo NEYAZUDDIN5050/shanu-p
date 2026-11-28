@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, Menu, X } from 'lucide-react';
+import { Activity, LogIn, Menu, X } from 'lucide-react';
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { useUiStore } from '../../store/uiStore';
 import Button from '../ui/Button';
@@ -68,6 +69,12 @@ export default function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
+            <Link to="/admin/login">
+              <Button variant="outline" size="md">
+                <LogIn className="mr-1.5 h-4 w-4" strokeWidth={2} />
+                Admin Login
+              </Button>
+            </Link>
             <a href="#booking">
               <Button variant="primary" size="md">
                 Book Appointment
@@ -135,13 +142,19 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="mt-4 px-4"
+                className="mt-4 space-y-3 px-4"
               >
                 <a href="#booking" onClick={handleNavClick} className="block w-full">
                   <Button variant="primary" size="lg" className="w-full">
                     Book Appointment
                   </Button>
                 </a>
+                <Link to="/admin/login" onClick={handleNavClick} className="block w-full">
+                  <Button variant="outline" size="lg" className="w-full">
+                    <LogIn className="mr-2 h-4 w-4" strokeWidth={2} />
+                    Admin Login
+                  </Button>
+                </Link>
               </motion.div>
             </motion.div>
           </>
