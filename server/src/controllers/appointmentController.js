@@ -13,8 +13,10 @@ export const getAppointmentById = async (req, res) => {
 };
 
 export const createAppointment = async (req, res) => {
-  const appointment = await Appointment.create(req.body);
-  res.status(201).json({ success: true, data: appointment });
+  // Visitors must never set status or internal fields
+  const { status, _id, createdAt, updatedAt, ...data } = req.body;
+  const appointment = await Appointment.create(data);
+  res.status(201).json({ success: true, data: { id: appointment._id } });
 };
 
 export const updateAppointment = async (req, res) => {

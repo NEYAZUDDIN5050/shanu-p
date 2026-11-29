@@ -32,15 +32,20 @@ import { adminApi, clearToken } from '../../lib/adminApi';
 // If your Appointment model uses different names, change them in ONE place:
 // the `normalize()` function below.
 // ---------------------------------------------------------------------------
+const SLOT_LABELS = {
+  morning: 'Morning · 9 AM – 12 PM',
+  afternoon: 'Afternoon · 12 PM – 4 PM',
+  evening: 'Evening · 4 PM – 8 PM',
+};
 function normalize(a) {
   return {
     id: a._id,
     name: a.name || 'Unknown',
     phone: a.phone || '',
     email: a.email || '',
-    date: a.date,
-    time: a.time || '',
-    therapyType: a.therapyType || 'General consultation',
+    date: a.preferredDate ?? a.date,
+    time: SLOT_LABELS[a.preferredTime] ?? a.preferredTime ?? a.time ?? '',
+    therapyType: a.therapyType ?? 'General consultation',
     message: a.message || '',
     status: a.status || 'pending',
     createdAt: a.createdAt,

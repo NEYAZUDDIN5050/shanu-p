@@ -15,7 +15,8 @@ import {
 import { useState } from 'react';
 import Button from '../ui/Button';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// VITE_API_URL should already end with /api (e.g. https://your-backend.vercel.app/api)
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const services = [
   'Sports Injury Rehab',
@@ -36,11 +37,29 @@ const initialForm = {
   name: '',
   email: '',
   phone: '',
-  service: '',
+  therapyType: '',
   preferredDate: '',
   preferredTime: '',
   message: '',
 };
+
+const inputClass =
+  'w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted/60 outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20';
+
+function Field({ label, htmlFor, icon: Icon, children }) {
+  return (
+    <div>
+      <label
+        htmlFor={htmlFor}
+        className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-text"
+      >
+        <Icon className="h-3.5 w-3.5 text-accent" strokeWidth={2} />
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
 
 // 'idle' | 'submitting' | 'success' | 'error'
 export default function BookAppointment() {
@@ -59,13 +78,14 @@ export default function BookAppointment() {
     setErrorMsg('');
 
     try {
-      const res = await fetch(`${API_URL}/api/appointments`, {
+      const res = await fetch(`${API_URL}/appointments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
 
-      const data = await res.json();
+      // If the server returns HTML (e.g. a 500 page), don't crash on res.json()
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         throw new Error(data?.message || 'Something went wrong. Please try again.');
@@ -126,10 +146,11 @@ export default function BookAppointment() {
           >
             <div className="rounded-3xl border border-border bg-surface/60 p-6 shadow-[var(--shadow)] backdrop-blur-sm sm:p-8">
               <h3 className="font-heading text-lg font-semibold text-text">Clinic details</h3>
+              {/* TODO: replace the address, phone and email below with the real clinic details */}
               <ul className="mt-5 space-y-4">
                 <li className="flex items-start gap-3">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                    <MapPin className="h-4.5 w-4.5 text-accent" strokeWidth={2} />
+                    <MapPin className="h-[18px] w-[18px] text-accent" strokeWidth={2} />
                   </span>
                   <div>
                     <p className="text-sm font-medium text-text">FIT AGAIN BY-PHYSIO</p>
@@ -140,7 +161,7 @@ export default function BookAppointment() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                    <Phone className="h-4.5 w-4.5 text-accent" strokeWidth={2} />
+                    <Phone className="h-[18px] w-[18px] text-accent" strokeWidth={2} />
                   </span>
                   <div>
                     <p className="text-sm font-medium text-text">+91 00000 00000</p>
@@ -149,7 +170,7 @@ export default function BookAppointment() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                    <Mail className="h-4.5 w-4.5 text-accent" strokeWidth={2} />
+                    <Mail className="h-[18px] w-[18px] text-accent" strokeWidth={2} />
                   </span>
                   <div>
                     <p className="text-sm font-medium text-text">care@fitagainbyphysio.com</p>
@@ -208,7 +229,7 @@ export default function BookAppointment() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Full name" htmlFor="name" icon={User}>
                     <input
@@ -250,12 +271,12 @@ export default function BookAppointment() {
                   />
                 </Field>
 
-                <Field label="Reason for visit" htmlFor="service" icon={Stethoscope}>
+                <Field label="Reason for visit" htmlFor="therapyType" icon={Stethoscope}>
                   <select
-                    id="service"
-                    name="service"
+                    id="therapyType"
+                    name="therapyType"
                     required
-                    value={form.service}
+                    value={form.therapyType}
                     onChange={handleChange}
                     className={inputClass}
                   >
@@ -305,11 +326,16 @@ export default function BookAppointment() {
                   </Field>
                 </div>
 
-                <Field label="Anything we should know? (optional)" htmlFor="message" icon={MessageSquare}>
+                <Field
+                  label="Anything we should know? (optional)"
+                  htmlFor="message"
+                  icon={MessageSquare}
+                >
                   <textarea
                     id="message"
                     name="message"
                     rows={3}
+                    maxLength={1000}
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Briefly describe your condition or concern"
@@ -318,7 +344,10 @@ export default function BookAppointment() {
                 </Field>
 
                 {status === 'error' && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-500"
+                  >
                     <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" strokeWidth={2} />
                     <span>{errorMsg}</span>
                   </div>
@@ -346,23 +375,5 @@ export default function BookAppointment() {
         </div>
       </div>
     </section>
-  );
-}
-
-const inputClass =
-  'w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted/60 outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20';
-
-function Field({ label, htmlFor, icon: Icon, children }) {
-  return (
-    <div>
-      <label
-        htmlFor={htmlFor}
-        className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-text"
-      >
-        <Icon className="h-3.5 w-3.5 text-accent" strokeWidth={2} />
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }
