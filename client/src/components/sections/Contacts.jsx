@@ -43,19 +43,19 @@ const contactPoints = [
   {
     icon: Phone,
     label: 'Call or WhatsApp',
-    value: '+91 00000 00000',
-    href: 'tel:+910000000000',
+    value: '+91 8340698872',
+    href: 'tel:+918340698872',
   },
   {
     icon: Mail,
     label: 'Email',
-    value: 'care@fitagainbyphysio.com',
-    href: 'mailto:care@fitagainbyphysio.com',
+    value: 'fitagainbyphysio@gmail.com',
+    href: 'fitagainbyphysio@gmail.com',
   },
   {
     icon: MapPin,
     label: 'Visit the clinic',
-    value: 'Sector 62, Noida, UP',
+    value: 'Alamganj, Patna bihar',
     href: 'https://maps.google.com',
   },
 ];

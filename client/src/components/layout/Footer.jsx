@@ -72,8 +72,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-accent" />
-                <a href="urrahmanzeeshan1726@gmail.com" className="hover:text-accent">
-                  urrahmanzeeshan1726@gmail.com
+                <a href="fitagainbyphysio@gmail.com" className="hover:text-accent">
+                  fitagainbyphysio@gmail.com
                 </a>
               </li>
             </ul>
