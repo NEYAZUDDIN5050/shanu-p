@@ -155,7 +155,7 @@ export default function BookAppointment() {
                   <div>
                     <p className="text-sm font-medium text-text">FIT AGAIN BY-PHYSIO</p>
                     <p className="text-sm text-text-muted">
-                      Sector 62, Noida, Uttar Pradesh, India
+                     ALAMGANJ PATNA, BIHAR
                     </p>
                   </div>
                 </li>
@@ -164,7 +164,7 @@ export default function BookAppointment() {
                     <Phone className="h-[18px] w-[18px] text-accent" strokeWidth={2} />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-text">+91 00000 00000</p>
+                    <p className="text-sm font-medium text-text">+91-8340698872</p>
                     <p className="text-sm text-text-muted">Mon – Sat, 9 AM – 8 PM</p>
                   </div>
                 </li>
@@ -173,7 +173,7 @@ export default function BookAppointment() {
                     <Mail className="h-[18px] w-[18px] text-accent" strokeWidth={2} />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-text">care@fitagainbyphysio.com</p>
+                    <p className="text-sm font-medium text-text">fitagainbyphysio@gmail.com</p>
                     <p className="text-sm text-text-muted">Replies within a business day</p>
                   </div>
                 </li>
@@ -366,9 +366,36 @@ export default function BookAppointment() {
                       Booking...
                     </span>
                   ) : (
-                    'Request Appointment'
+                    'Book Appointment'
                   )}
-                </Button>
+                </Button >
+                {/* <Button type="submit"
+                  variant="primary"
+                  size="lg"
+                  disabled={status === 'submitting'}
+                  className="w-full justify-center">
+                     {status === 'submitting' ? (
+                    <span className="flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
+                      Booking...
+                    </span>
+                  ) : (
+                    'Watsapp us'
+                  )}</Button> */}
+  <Button
+  asChild
+  variant="primary"
+  size="lg"
+  className="w-full justify-center"
+>
+  <a
+    href="https://wa.me/918340698872?text=Hey%20Dr.%20Zeeshan%20Ur%20Rahman%2C%20I%20would%20like%20to%20book%20a%20physiotherapy%20consultation%20%28Online%20%2F%20Offline%29"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    WhatsApp Us
+  </a>
+</Button>
               </form>
             )}
           </motion.div>

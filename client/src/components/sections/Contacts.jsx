@@ -61,9 +61,9 @@ const contactPoints = [
 ];
 
 const socials = [
-  { icon: InstagramIcon, href: 'https://instagram.com', label: 'Instagram' },
+  { icon: InstagramIcon, href: 'https://www.instagram.com/fitagainbyphysio?evlk=MWQ4ZXd6djVnZTNrYw%3D%3D&utm_source=qr', label: 'Instagram' },
   { icon: FacebookIcon, href: 'https://facebook.com', label: 'Facebook' },
-  { icon: LinkedinIcon, href: 'https://linkedin.com', label: 'LinkedIn' },
+  // { icon: LinkedinIcon, href: 'https://linkedin.com', label: 'LinkedIn' },
 ];
 
 export default function Contact() {
