@@ -393,7 +393,7 @@ export default function BookAppointment() {
     target="_blank"
     rel="noopener noreferrer"
   >
-    WhatsApp Us
+    WatsApp Us
   </a>
 </Button>
               </form>
